@@ -1,0 +1,82 @@
+# Copy to config.yaml and edit.
+# Secrets (ANTHROPIC_API_KEY) go in environment variables, never in this file.
+
+llm:
+  model: claude-sonnet-5-5          # used for scoring, tailoring, form answers, email triage
+  fast_model: claude-haiku-5-5      # cheap pass for bulk eligibility/score pre-filter
+
+candidate:
+  full_name: "Kabiru <Surname>"
+  email: "you@example.com"
+  phone: "+234..."
+  location: "Lagos, Nigeria"
+  country: "Nigeria"
+  timezone: "Africa/Lagos"
+  linkedin: "https://linkedin.com/in/..."
+  github: "https://github.com/..."
+  website: ""
+  work_authorization: "Based in Nigeria; work as an independent contractor / via employer-of-record. No visa sponsorship needed for remote contract work."
+  requires_sponsorship: "No"
+  notice_period: "2 weeks"
+  salary_expectation_usd: "6000/month"
+  willing_to_relocate: "No (remote only)"
+  years_experience: "10"
+  # Answers the form-filler may reuse. Anything not here is generated from the CV
+  # and, if the model is unsure, left blank and flagged for you.
+  standard_answers:
+    "How did you hear about us": "Job board"
+    "Gender": "Prefer not to say"
+    "Veteran status": "Not applicable"
+    "Disability status": "Prefer not to say"
+
+paths:
+  master_cv_docx: "data/master_cv.docx"
+  cv_data: "data/cv_data.json"       # structured master CV (created by `import-cv`)
+  output_dir: "output"
+  db: "data/jobs.db"
+
+search:
+  # Titles/keywords: any match counts. Tune these.
+  keywords:
+    - "senior software engineer"
+    - "backend engineer"
+    - "java"
+    - "spring boot"
+    - ".net"
+    - "c#"
+    - "postgresql"
+    - "fintech"
+    - "payments"
+    - "cto"
+    - "technical lead"
+  exclude_title_words: ["intern", "junior", "graduate", "unpaid"]
+  min_posted_days: 21                 # ignore postings older than this
+  # Greenhouse / Lever / Ashby company slugs to poll directly (add more over time)
+  greenhouse_boards: ["gitlab", "stripe", "cloudflare", "elastic", "datadog"]
+  lever_boards: ["palantir", "spotify"]
+  ashby_boards: ["ramp", "notion", "linear"]
+
+eligibility:
+  # Phrases that make a job eligible for people in Nigeria
+  allow_phrases: ["worldwide", "anywhere", "global", "africa", "nigeria", "remote - international", "any location", "open to all"]
+  # Phrases that rule it out
+  deny_phrases: ["us only", "usa only", "u.s. only", "united states only", "must reside in the us", "us citizens", "us residents", "uk only", "eu only", "canada only", "north america", "latam only", "must be located in", "security clearance", "work authorization in the us", "authorized to work in the us"]
+  # If true, jobs whose location text is ambiguous are sent to the LLM to decide
+  llm_for_ambiguous: true
+
+matching:
+  min_score_to_queue: 70              # 0-100
+  max_queue_per_day: 15
+
+apply:
+  headless: false                     # keep false: you review and click submit
+  browser_profile_dir: "data/browser_profile"
+  require_review: true                # do not turn off until you trust the output
+  pause_on_captcha: true              # the agent never tries to solve CAPTCHAs
+
+email:
+  provider: gmail
+  credentials_file: "data/google_credentials.json"
+  token_file: "data/gmail_token.json"
+  lookback_days: 30
+  poll_every_minutes: 15

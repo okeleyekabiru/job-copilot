@@ -1,0 +1,18 @@
+# Upload as the Render secret file "config.yaml". Same as config.example.yaml except paths.
+# Copy the search/eligibility/matching/email sections from your local config.yaml.
+llm: {model: claude-sonnet-5-5, fast_model: claude-haiku-5-5}
+candidate: {full_name: "Kabiru <Surname>", email: "you@example.com", country: "Nigeria", timezone: "Africa/Lagos"}
+paths:
+  cv_data: "/etc/secrets/cv_data.json"
+  db: "/data/jobs.db"
+  output_dir: "/data/output"
+  master_cv_docx: "/data/unused.docx"
+search: {}            # <- paste your search: block here
+eligibility: {}       # <- paste your eligibility: block here
+matching: {min_score_to_queue: 70, max_queue_per_day: 15}
+email:
+  provider: gmail
+  credentials_file: "/etc/secrets/google_credentials.json"
+  token_file: "/data/gmail_token.json"      # copied from /etc/secrets/gmail_token.json on first boot
+  lookback_days: 30
+  poll_every_minutes: 15

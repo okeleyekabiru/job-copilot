@@ -1,0 +1,32 @@
+# Render Blueprint: one web service + 1 GB disk. Secret files (config, cv_data, gmail token) are added in the dashboard.
+services:
+  - type: web
+    name: job-agent
+    runtime: python
+    plan: starter                 # persistent disks need a paid instance
+    buildCommand: pip install -r requirements-server.txt
+    startCommand: gunicorn jobagent.server:app --workers 1 --threads 4 --timeout 300 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: JOBAGENT_CONFIG
+        value: /etc/secrets/config.yaml
+      - key: TZ
+        value: Africa/Lagos
+      - key: SEARCH_HOUR
+        value: "6"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DASHBOARD_USER
+        sync: false
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: API_TOKEN
+        sync: false
+      - key: NTFY_TOPIC
+        sync: false

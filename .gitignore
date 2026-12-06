@@ -1,0 +1,9 @@
+data/
+output/
+config.yaml
+.venv/
+__pycache__/
+*.db
+*.log
+*.err
+.pytest_cache/
